@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البرمجة والذكاء الاصطناعي | قانون مور وطاقة الخوادم - مدرسة محلة الدمنة الثانوية المشتركة</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Arabic Typography: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07070c',
+            abyss: '#0e0b16',
+            voidCard: '#130f21',
+            electricViolet: '#8b5cf6',
+            neonPurple: '#a855f7',
+            deepViolet: '#581c87',
+            lavenderGlow: '#c084fc',
+          },
+          boxShadow: {
+            violetGlow: '0 0 25px rgba(139, 92, 246, 0.28)',
+            violetStrong: '0 0 40px rgba(168, 85, 247, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-dark: #07070c;
+      --bg-purple: #0e0b16;
+      --violet-main: #8b5cf6;
+      --violet-bright: #c084fc;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #07070c;
+      color: #f3e8ff;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14), transparent 40%),
+        linear-gradient(180deg, #07070c 0%, #0e0b16 55%, #07070c 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle grid background */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Lightning sky flash overlay */
+    @keyframes skyFlash {
+      0% { opacity: 0; }
+      8% { opacity: 0.34; }
+      16% { opacity: 0.05; }
+      24% { opacity: 0.48; }
+      45% { opacity: 0.12; }
+      100% { opacity: 0; }
+    }
+
+    .lightning-flash-active {
+      animation: skyFlash 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Bolt draw animation */
+    @keyframes boltStrike {
+      0% {
+        opacity: 0;
+        filter: drop-shadow(0 0 2px #c084fc);
+      }
+      12% {
+        opacity: 1;
+        filter: drop-shadow(0 0 18px #c084fc) drop-shadow(0 0 38px #8b5cf6);
+      }
+      30% {
+        opacity: 0.45;
+      }
+      45% {
+        opacity: 1;
+        filter: drop-shadow(0 0 24px #e9d5ff) drop-shadow(0 0 46px #9333ea);
+      }
+      100% {
+        opacity: 0;
+        filter: drop-shadow(0 0 0px transparent);
+      }
+    }
+
+    .bolt-strike-anim {
+      animation: boltStrike 0.72s ease-out forwards;
+    }
+
+    /* Gentle floating pulse for badges */
+    @keyframes pulseBorder {
+      0%, 100% {
+        border-color: rgba(168, 85, 247, 0.35);
+        box-shadow: 0 0 15px rgba(139, 92, 246, 0.14);
+      }
+      50% {
+        border-color: rgba(192, 132, 252, 0.75);
+        box-shadow: 0 0 26px rgba(168, 85, 247, 0.32);
+      }
+    }
+
+    .violet-pulse-card {
+      animation: pulseBorder 4s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07070c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4c1d95;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+  </style>
+</head>
+<body class="tech-grid selection:bg-purple-600 selection:text-white">
+
+  <!-- Ambient & Interactive Lightning Layer -->
+  <div id="lightningStage" class="pointer-events-none fixed inset-0 z-30 overflow-hidden" aria-hidden="true">
+    <!-- Sky flash overlay -->
+    <div id="skyFlashOverlay" class="absolute inset-0 bg-gradient-to-b from-purple-400/35 via-violet-600/15 to-transparent opacity-0"></div>
+
+    <!-- Canvas for electric sparks & plasma arcs -->
+    <canvas id="sparkCanvas" class="absolute inset-0 h-full w-full"></canvas>
+
+    <!-- SVG Lightning Bolts -->
+    <svg id="boltSvgLeft" class="absolute top-0 right-[8%] sm:right-[14%] h-[68vh] w-36 sm:w-52 opacity-0" viewBox="0 0 180 540" fill="none">
+      <path d="M95 0 L62 145 L112 158 L48 315 L94 328 L34 535 L128 302 L80 288 L142 135 L92 122 L126 0 Z" fill="url(#boltGrad1)" />
+      <path d="M78 215 L22 275 L46 284 L12 340" stroke="#e9d5ff" stroke-width="3" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="boltGrad1" x1="90" y1="0" x2="90" y2="535" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#f3e8ff" />
+          <stop offset="45%" stop-color="#c084fc" />
+          <stop offset="100%" stop-color="#7c3aed" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <svg id="boltSvgRight" class="absolute top-4 left-[6%] sm:left-[12%] h-[58vh] w-32 sm:w-44 opacity-0" viewBox="0 0 160 480" fill="none">
+      <path d="M72 0 L45 128 L88 140 L38 282 L76 294 L28 475 L108 268 L68 256 L118 118 L76 106 L104 0 Z" fill="url(#boltGrad2)" />
+      <defs>
+        <linearGradient id="boltGrad2" x1="80" y1="0" x2="80" y2="475" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#581c87" />
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-purple-500/25 bg-[#07070c]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Brand / School Title -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-400/40 bg-gradient-to-br from-purple-700/40 to-black shadow-violetGlow transition group-hover:scale-105">
+          <!-- Lightning & Chip SVG Icon -->
+          <svg class="h-6 w-6 text-purple-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor" fill-opacity="0.25" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-sm font-extrabold text-purple-200 sm:text-base">مدرسة محلة الدمنة الثانوية المشتركة</div>
+          <div class="text-xs text-purple-400">البرمجة والذكاء الاصطناعي • الفصل 2/9</div>
+        </div>
+      </a>
+
+      <!-- Quick Nav Links (Desktop & Tablet) -->
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-1 text-xs xl:text-sm font-semibold">
+        <a href="#researches" class="rounded-lg px-3 py-2 text-purple-200 hover:bg-purple-600/20 hover:text-white transition">الأبحاث والطلاب</a>
+        <a href="#fifth-research" class="rounded-lg px-3 py-2 text-purple-200 hover:bg-purple-600/20 hover:text-white transition">المحاور الخمسة</a>
+        <a href="#charts-lab" class="rounded-lg px-3 py-2 text-purple-200 hover:bg-purple-600/20 hover:text-white transition">مختبر الرسوم</a>
+        <a href="#poll-section" class="rounded-lg px-3 py-2 text-purple-200 hover:bg-purple-600/20 hover:text-white transition">استطلاع الرأي</a>
+        <a href="#references" class="rounded-lg px-3 py-2 text-purple-200 hover:bg-purple-600/20 hover:text-white transition">المصادر</a>
+      </nav>
+
+      <!-- Lightning Controls -->
+      <div class="flex items-center gap-2">
+        <button
+          id="triggerLightningBtn"
+          type="button"
+          class="flex items-center gap-1.5 rounded-xl border border-purple-400/50 bg-gradient-to-r from-purple-700 via-violet-600 to-purple-800 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-violetGlow hover:brightness-110 active:scale-95 transition cursor-pointer"
+          title="إطلاق ومضة برق تفاعلية"
+        >
+          <svg class="h-4 w-4 text-purple-100" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+          </svg>
+          <span>ومضة برق</span>
+        </button>
+
+        <button
+          id="toggleAmbientLightningBtn"
+          type="button"
+          aria-pressed="true"
+          class="rounded-xl border border-purple-500/35 bg-purple-950/60 px-3 py-2 text-xs font-bold text-purple-200 hover:border-purple-400 hover:bg-purple-900/50 transition cursor-pointer"
+          title="تبديل نبضات البرق التلقائية"
+        >
+          البرق: نشط ⚡
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Compact Scrollable Sub-Nav -->
+    <div class="flex lg:hidden items-center gap-2 overflow-x-auto border-t border-purple-500/15 bg-[#0b0813] px-4 py-2 text-xs font-bold">
+      <a href="#researches" class="shrink-0 rounded-lg bg-purple-900/40 px-3 py-1.5 text-purple-200">الأبحاث والطلاب</a>
+      <a href="#fifth-research" class="shrink-0 rounded-lg bg-purple-900/40 px-3 py-1.5 text-purple-200">المحاور الخمسة</a>
+      <a href="#charts-lab" class="shrink-0 rounded-lg bg-purple-900/40 px-3 py-1.5 text-purple-200">الرسوم والمقارنات</a>
+      <a href="#poll-section" class="shrink-0 rounded-lg bg-purple-900/40 px-3 py-1.5 text-purple-200">استطلاع الرأي</a>
+      <a href="#references" class="shrink-0 rounded-lg bg-purple-900/40 px-3 py-1.5 text-purple-200">المصادر</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
+
+    <!-- Prominent Institutional & Project Intro Banner -->
+    <section aria-label="بيانات المدرسة والمشروع" class="relative overflow-hidden rounded-3xl border border-purple-500/35 bg-gradient-to-br from-[#161029]/95 via-[#0d0a17]/95 to-[#07070c] p-6 sm:p-8 lg:p-10 shadow-violetStrong violet-pulse-card mb-10">
+      <!-- Decorative Electric Glow Orbs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 h-64 w-64 rounded-full bg-purple-600/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-violet-800/25 blur-3xl"></div>
+
+      <!-- Top Institutional Strip -->
+      <div class="relative grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-7 pb-6 border-b border-purple-500/20">
+        <div class="rounded-2xl border border-purple-500/25 bg-black/55 p-3.5">
+          <div class="text-[11px] font-semibold text-purple-400">المحافظة</div>
+          <div class="mt-1 text-sm sm:text-base font-extrabold text-white">محافظة الدقهلية</div>
+        </div>
+        <div class="rounded-2xl border border-purple-500/25 bg-black/55 p-3.5">
+          <div class="text-[11px] font-semibold text-purple-400">الإدارة التعليمية</div>
+          <div class="mt-1 text-sm sm:text-base font-extrabold text-white">إدارة شرق المنصورة التعليمية</div>
+        </div>
+        <div class="rounded-2xl border border-purple-500/25 bg-black/55 p-3.5">
+          <div class="text-[11px] font-semibold text-purple-400">المدرسة</div>
+          <div class="mt-1 text-sm sm:text-base font-extrabold text-purple-200">مدرسة محلة الدمنة الثانوية المشتركة</div>
+        </div>
+        <div class="rounded-2xl border border-purple-500/25 bg-black/55 p-3.5">
+          <div class="text-[11px] font-semibold text-purple-400">الفصل الدراسي</div>
+          <div class="mt-1 text-sm sm:text-base font-extrabold text-purple-300">الفصل: 2/9</div>
+        </div>
+      </div>
+
+      <!-- Hero Project Title & Research Theme -->
+      <div class="relative grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-purple-400/40 bg-purple-950/70 px-4 py-1.5 text-xs sm:text-sm font-bold text-purple-200">
+            <span>⚡ اسم المشروع: البرمجة والذكاء الاصطناعي</span>
+            <span class="text-purple-500">|</span>
+            <span class="text-purple-300">الصف الثاني البكالوريا 2026/2027</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black leading-tight text-transparent bg-clip-text bg-gradient-to-l from-white via-purple-200 to-purple-400">
+            قانون مور وطاقة الخوادم: بين كفاءة المعالجات والطلب المتزايد على الحوسبة
+          </h1>
+
+          <p class="text-sm sm:text-base lg:text-lg leading-relaxed text-purple-100/85 max-w-4xl">
+            ملف بحثي وتفاعلي متكامل يجمع الأبحاث الخمسة لطلاب <strong class="text-purple-300">مدرسة محلة الدمنة الثانوية المشتركة (الفصل 2/9)</strong> حول أثر تصغير الترانزستورات، وحدود قانون مور الفيزيائية، وتطور المعالجات من الصمامات المفرغة إلى وحدات <span dir="ltr" class="font-mono text-purple-300">GPU/TPU</span>، ومقارنة خوادم 2010 بالخوادم الحديثة في ظل توسع الحوسبة السحابية والذكاء الاصطناعي.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#researches" class="rounded-2xl bg-gradient-to-r from-purple-600 to-violet-700 px-5 py-3 text-sm font-extrabold text-white shadow-violetGlow hover:brightness-110 transition">
+              استعراض الأبحاث والطلاب
+            </a>
+            <a href="#poll-section" class="rounded-2xl border border-purple-400/45 bg-purple-950/60 px-5 py-3 text-sm font-bold text-purple-200 hover:bg-purple-900/50 transition">
+              المشاركة في استطلاع الرأي (2010–2025)
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Summary Card: Project Metadata & Lightning Pulse -->
+        <div class="lg:col-span-4">
+          <div class="rounded-2xl border border-purple-400/30 bg-[#090612]/90 p-5 space-y-4 shadow-inner">
+            <div class="flex items-center justify-between border-b border-purple-500/20 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-400">بطاقة المشروع البحثي</span>
+              <span class="rounded-md bg-purple-500/20 px-2.5 py-0.5 text-xs font-bold text-purple-200">2026 / 2027</span>
+            </div>
+
+            <dl class="space-y-2.5 text-xs sm:text-sm">
+              <div class="flex justify-between gap-2">
+                <dt class="text-purple-400">اسم المشروع:</dt>
+                <dd class="font-bold text-white text-left">البرمجة والذكاء الاصطناعي</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-purple-400">المرحلة والصف:</dt>
+                <dd class="font-bold text-purple-200 text-left">الصف الثاني البكالوريا 2026/2027</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-purple-400">الفصل:</dt>
+                <dd class="font-bold text-purple-200 text-left">2/9</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-purple-400">المدرسة:</dt>
+                <dd class="font-bold text-white text-left">مدرسة محلة الدمنة الثانوية المشتركة</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt class="text-purple-400">الإدارة والمحافظة:</dt>
+                <dd class="font-bold text-purple-200 text-left">شرق المنصورة - الدقهلية</dd>
+              </div>
+            </dl>
+
+            <div class="rounded-xl border border-purple-500/25 bg-purple-950/40 p-3 text-xs leading-relaxed text-purple-200">
+              <strong class="text-purple-300">الفكرة الجوهرية:</strong> خفض طاقة العملية الواحدة لا يوقف نمو طاقة مراكز البيانات عندما يتضاعف الطلب على الحوسبة والذكاء الاصطناعي وتظهر تيارات التسرب والحرارة النانوية.
+            </div>
+
+            <div class="rounded-xl border border-purple-400/30 bg-[#120b24] p-3.5 text-xs text-purple-100">
+              <div class="mb-2 font-extrabold text-purple-300">أسماء الطلاب المشاركين (1 - 5):</div>
+              <ol class="space-y-1.5 leading-relaxed list-none pr-0">
+                <li class="font-extrabold text-white">1- عبد الرحمن سمير محمد الجلدي ⚡👑 <span class="text-purple-300">(قائد الفريق / Leader)</span></li>
+                <li>2- عبد المجيد محمد عبد المجيد</li>
+                <li>3- إسلام أحمد عبد الغفار</li>
+                <li>4- أحمد إيهاب</li>
+                <li>5- عمر محمد السيد إسماعيل</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar for Researches and Students -->
+    <section aria-label="تصفية وبحث الأبحاث والطلاب" class="mb-8 rounded-2xl border border-purple-500/25 bg-[#110c21]/90 p-4 sm:p-5">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex flex-wrap items-center gap-2" id="researchFilterTabs">
+          <button data-filter="all" class="filter-tab active rounded-xl bg-purple-600 px-3.5 py-2 text-xs sm:text-sm font-bold text-white shadow-violetGlow transition cursor-pointer">
+            جميع الأبحاث (5)
+          </button>
+          <button data-filter="r1" class="filter-tab rounded-xl border border-purple-500/30 bg-black/50 px-3 py-2 text-xs sm:text-sm font-bold text-purple-200 hover:border-purple-400 transition cursor-pointer">
+            البحث الأول
+          </button>
+          <button data-filter="r2" class="filter-tab rounded-xl border border-purple-500/30 bg-black/50 px-3 py-2 text-xs sm:text-sm font-bold text-purple-200 hover:border-purple-400 transition cursor-pointer">
+            البحث الثاني (عبد الرحمن الجلدي)
+          </button>
+          <button data-filter="r3" class="filter-tab rounded-xl border border-purple-500/30 bg-black/50 px-3 py-2 text-xs sm:text-sm font-bold text-purple-200 hover:border-purple-400 transition cursor-pointer">
+            البحث الثالث (عبد المجيد عبد المجيد)
+          </button>
+          <button data-filter="r4" class="filter-tab rounded-xl border border-purple-500/30 bg-black/50 px-3 py-2 text-xs sm:text-sm font-bold text-purple-200 hover:border-purple-400 transition cursor-pointer">
+            البحث الرابع (إسلام عبد الغفار)
+          </button>
+          <button data-filter="r5" class="filter-tab rounded-xl border border-purple-500/30 bg-black/50 px-3 py-2 text-xs sm:text-sm font-bold text-purple-200 hover:border-purple-400 transition cursor-pointer">
+            البحث الخامس (عمر إسماعيل)
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="ابحث باسم طالب أو مصطلح (مثال: التسرب، GPU، 2010)..."
+            class="w-full rounded-xl border border-purple-500/35 bg-[#080610] px-4 py-2 text-xs sm:text-sm text-white placeholder-purple-400/70 focus:border-purple-400 focus:outline-none focus:ring-2 focus:ring-purple-500/30"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Researches 1 to 4 Section -->
+    <section id="researches" class="space-y-8 mb-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-purple-500/25 pb-4">
+        <div>
+          <span class="text-xs font-bold text-purple-400">البرمجة والذكاء الاصطناعي • الصف الثاني البكالوريا 2026/2027</span>
+          <h2 class="text-xl sm:text-3xl font-black text-white mt-1">الأبحاث العلمية وأسماء الطلاب المشاركين</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-purple-300">مدرسة محلة الدمنة الثانوية المشتركة • الفصل 2/9</p>
+      </div>
+
+      <!-- Research 1 Card -->
+      <article data-research="r1" data-keywords="البحث الأول تصغير حجم المعالجات استهلاك الطاقة الخوادم قانون مور الترانزستور تيار التسرب مراكز البيانات الذكاء الاصطناعي" class="research-card rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="rounded-full bg-purple-600/25 border border-purple-400/40 px-3.5 py-1 text-xs font-extrabold text-purple-200">
+            البحث الأول
+          </span>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-purple-300">
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1 font-bold">إعداد: طلاب الفصل 2/9 (الملف المجمع للأبحاث الخمسة)</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">مدرسة محلة الدمنة الثانوية المشتركة</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">الفصل: 2/9</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">إدارة شرق المنصورة - الدقهلية</span>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-2">
+          أثر استمرار تصغير حجم المعالجات على استهلاك الطاقة في الخوادم
+        </h3>
+        <div class="mb-5 rounded-2xl border border-purple-500/25 bg-purple-950/35 p-3.5 text-xs sm:text-sm text-purple-200">
+          <strong class="text-purple-300">سؤال البحث:</strong> ما أثر استمرار تصغير حجم معالجات الحواسيب تطبيقاً لقانون (مور) على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم (Servers)؟
+        </div>
+
+        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-purple-100/90">
+          <p>
+            عندما يتقلص طول قناة الترانزستور وتتحسن دقة التصنيع في العقد المتقدمة، تنخفض السعة الكهربائية المرتبطة بتبديل الإشارات، وهو ما يسمح نظرياً بخفض جهد التشغيل وتقليل الطاقة الديناميكية اللازمة لإتمام العمليات الحسابية عند ترددات محددة. ومن هذا المنظور، يرفع تصغير حجم المعالج كفاءة الأداء لكل واط في المهام ذات الكثافة العالية، بحيث يمكن إنجاز قدر أكبر من العمل الحسابي ضمن إطار طاقي أضيق مقارنة بالأجيال الأقدم.
+          </p>
+          <p>
+            غير أن استمرار التصغير إلى مقاييس نانوية متناهية يواجه قيوداً فيزيائية واضحة؛ إذ يؤدي ترقيق طبقات العزل وتقصير المسافات بين الأقطاب إلى زيادة ظاهرة <strong class="text-purple-300">تيار التسرب</strong> وتسرب الإلكترونات عبر الحواجز الرقيقة حتى في حالة السكون. ونتيجة لذلك، تصبح الطاقة الساكنة والحرارة الموضعية عاملاً مؤثراً يحد من قابلية رفع الجهد أو التردد بحرية، مما يجعل خفض استهلاك الخادم الفعلي مشروطاً بتصميم الدوائر وإدارة الطاقة وليس بتصغير الترانزستور وحده.
+          </p>
+          <p>
+            علاوة على ذلك، يتطلب خفض الجهد بصورة حادة في العقد الدقيقة موازنة دقيقة بين تقليل القدرة الديناميكية والحفاظ على سرعة استجابة الترانزستورات وموثوقيتها ضد الضوضاء الكهربائية. وفي الخوادم التي تعمل على مدار الساعة، يؤدي ارتفاع كثافة الترانزستورات في المساحة ذاتها إلى ظهور نقاط حرارية مركزة تستدعي أنظمة تبريد فعالة، وهو ما يضيف عبئاً طاقياً إضافياً يرتبط مباشرة بفيزياء أشباه الموصلات على المستوى النانوي.
+          </p>
+        </div>
+
+        <!-- Table 1 from Page 1 -->
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-purple-500/25">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-purple-950/75 text-purple-200">
+              <tr>
+                <th class="p-3.5 font-extrabold">العامل التقني</th>
+                <th class="p-3.5 font-extrabold">أثر تصغير المعالج</th>
+                <th class="p-3.5 font-extrabold">الانعكاس على طاقة الخادم</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-purple-500/15 bg-black/45 text-purple-100">
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">طاقة التبديل والجهد</td>
+                <td class="p-3.5">تقليل السعة وإمكانية خفض الجهد في التصميمات المناسبة</td>
+                <td class="p-3.5">تحسين كفاءة العملية الواحدة عند أحمال محددة</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">تيار التسرب والحرارة</td>
+                <td class="p-3.5">زيادة التسرب الكهربائي في الأبعاد النانوية الدقيقة</td>
+                <td class="p-3.5">رفع الفاقد الحراري وتقليل وفورات الطاقة المتوقعة</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">الطلب الحاسوبي والذكاء الاصطناعي</td>
+                <td class="p-3.5">زيادة كثافة الأنوية والوحدات المتخصصة في الخادم</td>
+                <td class="p-3.5">نمو إجمالي استهلاك الخادم ومركز البيانات رغم الكفاءة</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-5 space-y-3 text-sm sm:text-base leading-relaxed text-purple-100/90">
+          <p>
+            على مستوى الخادم الواحد، يمكن للمعالج الحديث الأعلى كفاءة أن ينفّذ المهام التقليدية باستهلاك طاقة أقل لكل عملية مقارنة بمعالج أقدم يؤدي الحمل نفسه. ولكن في الواقع العملي لمراكز البيانات، نادراً ما يثبت حجم العمل عند مستوى واحد؛ فالتوسع في الحوسبة السحابية، والخدمات الرقمية، وتدريب وتشغيل نماذج الذكاء الاصطناعي يدفع إلى إضافة المزيد من الخوادم والمسرعات وتكثيف الاستخدام، الأمر الذي يجعل إجمالي استهلاك الطاقة الكهربائية في ازدياد مستمر رغم التحسن في كفاءة المعالج الفردي.
+          </p>
+          <p>
+            وتتجلى هذه المفارقة بوضوح عندما تصبح القدرة الحسابية الأرخص والأكثر كفاءة حافزاً لابتكار تطبيقات أوسع وأكثر استهلاكاً للموارد، مثل معالجة البيانات الضخمة، والبث عالي الدقة والنماذج التوليدية التي تتطلب مصفوفات واسعة من وحدات المعالجة المتخصصة. فبدلاً من أن يكتفي مركز البيانات بتقليل عدد الخوادم عند ارتفاع الكفاءة، غالباً ما يرفع من كثافة الحوسبة لتلبية نمو الطلب العالمي على الخدمات الرقمية.
+          </p>
+          <p>
+            لا يعتمد تقليل استهلاك الطاقة في الخوادم على دقة تصنيع المعالج وحدها، بل يتكامل مع هندسة المعمارية وتوزيع الأحمال البرمجية. فاستخدام المعالجات المتخصصة والمسرعات للأحمال المناسبة، وتفعيل أوضاع توفير الطاقة أثناء فترات الخمول، وتحسين كفاءة الخوارزميات والبرمجيات يمكن أن يقلل الهدر الطاقي بشكل ملموس، بينما قد يؤدي سوء جدولة المهام أو ترك الخوادم تعمل بأحمال منخفضة غير مستغلة إلى تبديد جزء كبير من الطاقة الكهربائية. كذلك تؤثر البنية التحتية المحيطة بالخادم مثل كفاءة مزودات الطاقة، وتنظيم تدفق الهواء، وتقنيات التبريد في ترجمة كفاءة المعالج إلى وفر حقيقي في استهلاك الكهرباء على مستوى المنظومة الكاملة. ولذلك، فإن تقييم أثر قانون مور على طاقة الخوادم يتطلب النظر إلى الخادم والمركز كمنظومة متكاملة تجمع بين دقة التصنيع، وكفاءة المعمارية، وحجم الطلب الفعلي على الحوسبة.
+          </p>
+        </div>
+
+        <!-- Student Attribution Footer -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-950/30 px-4 py-3 text-xs text-purple-200">
+          <span><strong>المدرسة:</strong> مدرسة محلة الدمنة الثانوية المشتركة — <strong>الفصل:</strong> 2/9</span>
+          <span><strong>الإدارة التعليمية:</strong> إدارة شرق المنصورة التعليمية — <strong>المحافظة:</strong> محافظة الدقهلية</span>
+        </div>
+      </article>
+
+      <!-- Research 2 Card: عبد الرحمن سمير محمد الجلدي -->
+      <article data-research="r2" data-keywords="البحث الثاني عبد الرحمن سمير محمد الجلدي تطور المعالجات الصمامات المفرغة الترانزستور الدوائر المتكاملة خوادم 2010 GPU TPU التسرب الحرارة" class="research-card rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="rounded-full bg-purple-600/25 border border-purple-400/40 px-3.5 py-1 text-xs font-extrabold text-purple-200">
+            البحث الثاني
+          </span>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-purple-200">
+            <span class="rounded-lg bg-purple-900/50 border border-purple-400/40 px-3 py-1 font-extrabold text-white">إعداد الطالب: عبد الرحمن سمير محمد الجلدي</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">الفصل: 2/9</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">مدرسة محلة الدمنة الثانوية المشتركة</span>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-5">
+          تطور المعالجات، تحديات التصغير، وطاقة مراكز البيانات
+        </h3>
+
+        <div class="space-y-5 text-sm sm:text-base leading-relaxed text-purple-100/90">
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">1. مراحل تطور المعالجات والحواسيب واستهلاك الطاقة لكل عملية حسابية</h4>
+            <p class="mb-2">
+              منذ أربعينيات القرن العشرين وحتى اليوم، مرّت الحواسيب والمعالجات بأربعة تحولات جوهرية غيرت جذرياً مقدار الطاقة اللازمة لإتمام العملية الحسابية الواحدة. اعتمد الجيل الأول على الصمامات المفرغة التي كانت كبيرة الحجم وتحتاج إلى تسخين مستمر للخيوط المعدنية لإنتاج الإلكترونات، مما جعل استهلاك الطاقة لكل عملية حسابية مرتفعاً للغاية مقارنة بالقدرة المحدودة وارتفاع الأعطال الحرارية.
+            </p>
+            <p class="mb-2">
+              مع ظهور الترانزستور في أواخر الأربعينيات وبداية انتشاره في الخمسينيات، أمكن تبديل الإشارات الكهربائية في مواد شبه موصلة دون الحاجة إلى التسخين الحراري للفتائل، فانخفض استهلاك الطاقة لكل عملية حسابية بصورة كبيرة وزادت الاعتمادية. ثم جاءت الدوائر المتكاملة لتجمع عدة ترانزستورات ومكونات على رقاقة واحدة، مما قلص المسافات بين المكونات وخفّض السعات الطفيلية والطاقة المهدرة أثناء نقل الإشارات.
+            </p>
+            <p>
+              ومع بزوغ المعالجات الدقيقة التي تضم ملايين ومليارات الترانزستورات على شريحة واحدة وفق مسار قانون مور، انخفضت طاقة التبديل للعملية الواحدة عبر تقليص أبعاد الترانزستورات وخفض جهد التشغيل في كثير من الأجيال، بينما ارتفعت الكثافة الكلية للرقاقة مع زيادة عدد العناصر المدمجة.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">2. تحليل التحديات الفيزيائية التي تهدد استمرار التصغير وأثرها على الطاقة</h4>
+            <p class="mb-2">
+              يواجه استمرار تقليص أبعاد الترانزستورات تحديات فيزيائية متشابكة، أبرزها تيارات التسرب الناتجة عن ترقيق طبقات العزل وقصر المسافات بين الأقطاب، مما يسمح بمرور تيار كهربائي حتى في حالة إغلاق المفتاح أو سكون الدائرة. يرفع هذا التسرب الاستهلاك الساكن للطاقة باستمرار ويحد من القدرة على خفض الجهد أو إبقاء الدوائر دون فاقد حراري.
+            </p>
+            <p>
+              كما يبرز تحدي الحرارة الناتج عن تركّز كثافة عالية من الترانزستورات وعمليات التبديل في مساحة صغيرة. يؤدي ارتفاع درجة الحرارة إلى زيادة معدلات التسرب الكهربائي في حلقة تغذية راجعة ترفع الاستهلاك الحراري والكهربائي معاً، وتفرض قيوداً على سرعة التشغيل وتستدعي جهوداً إضافية للتبريد وتوزيع القدرة داخل الخادم.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">3. تقييم أثر نمو الطلب على الخدمات الرقمية على طاقة مراكز البيانات</h4>
+            <p class="mb-2">
+              أدى التوسع المتسارع في الحوسبة السحابية، والذكاء الاصطناعي، والهواتف الذكية إلى زيادة هائلة في حجم البيانات المنقولة والمعالجة والعمليات المستمرة في مراكز البيانات. فالهواتف الذكية والمنصات الرقمية تعتمد على خوادم سحابية تعمل على مدار الساعة لتخزين البيانات وتشغيل التطبيقات، بينما تتطلب نماذج الذكاء الاصطناعي قدرات حسابية كثيفة في التدريب والاستدلال.
+            </p>
+            <p>
+              ورغم التحسن المستمر في كفاءة المعالج لكل عملية، فإن النمو الكمي الكبير في أعداد الخوادم وتكثيف الأحمال التشغيلية يجعل الاستهلاك الكلي للطاقة في مراكز البيانات عرضة للارتفاع أو الضغط المستمر؛ إذ إن وفورات الكفاءة لكل عملية قد تستوعب بالكامل أو تتجاوز عندما يتضاعف حجم الطلب الرقمي الكلي.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-3">4. مقارنة بين خوادم عام 2010 والخوادم الحديثة</h4>
+            <div class="overflow-x-auto rounded-2xl border border-purple-500/25">
+              <table class="w-full text-right text-xs sm:text-sm">
+                <thead class="bg-purple-950/75 text-purple-200">
+                  <tr>
+                    <th class="p-3.5 font-extrabold">المحور المقارن</th>
+                    <th class="p-3.5 font-extrabold">خوادم عام 2010</th>
+                    <th class="p-3.5 font-extrabold">الخوادم الحديثة</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-purple-500/15 bg-black/45 text-purple-100">
+                  <tr>
+                    <td class="p-3.5 font-bold text-purple-300">الأداء (عدد العمليات في الثانية)</td>
+                    <td class="p-3.5">أداء أقل، بعدد أنوية وترددات محدودة نسبياً مقارنة بالأجيال الأحدث</td>
+                    <td class="p-3.5">أداء أعلى بكثير بفضل تعدد الأنوية والمعماريات المتقدمة والمسرعات الحسابية</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-bold text-purple-300">سعة الذاكرة</td>
+                    <td class="p-3.5">سعات ذاكرة أصغر ومعدلات نقل بيانات أبطأ تناسب أحمال تلك الحقبة</td>
+                    <td class="p-3.5">سعات ذاكرة أوسع بكثير وعرض نطاق أعلى لدعم البيانات الضخمة والذكاء الاصطناعي</td>
+                  </tr>
+                  <tr>
+                    <td class="p-3.5 font-bold text-purple-300">استهلاك الطاقة</td>
+                    <td class="p-3.5">استهلاك أقل على مستوى الخادم المفرد أحياناً، لكن بكفاءة أقل لكل وحدة أداء</td>
+                    <td class="p-3.5">قدرة إجمالية أعلى للخوادم عالية الكثافة، مع كفاءة أعلى في الأداء لكل واط في المهام المناسبة</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">5. تقييم المعالجات المتخصصة (GPU/TPU) بعد تباطؤ قانون مور وحدودها</h4>
+            <p class="mb-2">
+              مع تباطؤ مكاسب التصغير التقليدية، ساعدت المعالجات المتخصصة مثل وحدات معالجة الرسوميات (GPU) ووحدات معالجة الموتر (TPU) في تحسين كفاءة الطاقة للخوادم في المهام المتوازية عالية الكثافة، خاصة تدريب وتشغيل نماذج الذكاء الاصطناعي والحوسبة العلمية، لأنها تنفذ آلاف العمليات المتوازية بكفاءة أعلى لكل واط مقارنة بالمعالجات العامة في هذه الأحمال.
+            </p>
+            <p>
+              غير أن لهذه المعالجات حدوداً واضحة؛ فهي ليست مثالية لجميع أنواع الأحمال مثل المهام التسلسلية أو منطق التحكم المتفرع، وتواجه قيوداً في نقل البيانات بين الذاكرة والمعالج، فضلاً عن ارتفاع قدرتها الحرارية ومتطلبات التبريد عند نشرها بأعداد كبيرة في مراكز البيانات.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-950/30 px-4 py-3 text-xs text-purple-200">
+          <span><strong>إعداد الطالب:</strong> عبد الرحمن سمير محمد الجلدي — <strong>الفصل:</strong> 2/9</span>
+          <span><strong>المدرسة:</strong> مدرسة محلة الدمنة الثانوية المشتركة — <strong>إدارة شرق المنصورة التعليمية / محافظة الدقهلية</strong></span>
+        </div>
+      </article>
+
+      <!-- Research 3 Card: عبد المجيد محمد عبد المجيد -->
+      <article data-research="r3" data-keywords="البحث الثالث عبد المجيد محمد عبد المجيد تطور تكنولوجيا المعلومات التحول الاجتماعي طاقة الخوادم الدرس 1-1 السحابة الذكاء الاصطناعي" class="research-card rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="rounded-full bg-purple-600/25 border border-purple-400/40 px-3.5 py-1 text-xs font-extrabold text-purple-200">
+            البحث الثالث
+          </span>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-purple-200">
+            <span class="rounded-lg bg-purple-900/50 border border-purple-400/40 px-3 py-1 font-extrabold text-white">إعداد الطالب: عبد المجيد محمد عبد المجيد</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">الفصل: 2/9</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">مدرسة محلة الدمنة الثانوية المشتركة</span>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-5">
+          تطور تكنولوجيا المعلومات والتحول الاجتماعي وطاقة الخوادم (الدرس 1-1)
+        </h3>
+
+        <div class="space-y-5 text-sm sm:text-base leading-relaxed text-purple-100/90">
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">1. تاريخ تكنولوجيا المعلومات وقانون مور واستهلاك الطاقة</h4>
+            <p class="mb-2">
+              يرتبط تطور تكنولوجيا المعلومات (IT) منذ الصمامات المفرغة مروراً بالترانزستور والدوائر المتكاملة وصولاً إلى المعالجات الدقيقة بمسار قانون مور، حيث أدى تصغير أبعاد الترانزستورات وزيادة كثافتها على الرقائق إلى خفض طاقة التبديل للعملية الحسابية الواحدة في الأجيال السابقة مقارنة بالحواسيب المبكرة مرتفعة الاستهلاك الحراري والكهربائي.
+            </p>
+            <p>
+              ومع اقتراب التصغير التقليدي من حدود فيزيائية مثل تيارات التسرب والارتفاع الحراري الناتج عن كثافة الدوائر، أصبحت كفاءة استهلاك الطاقة في الخوادم تعتمد على المعمارية المتقدمة وتوزيع الأحمال الحسابية لا على مجرد تقليص الحجم الهندسي وحده.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">2. التغيرات الاجتماعية واتخاذ القرارات في ظل الحوسبة ومراكز البيانات</h4>
+            <p class="mb-2">
+              أحدث توسع تكنولوجيا المعلومات والخدمات الرقمية والحوسبة السحابية والذكاء الاصطناعي تحولات اجتماعية واسعة في أنماط العمل والتواصل والوصول إلى المعرفة، مما رفع حجم الطلب على الخوادم ومراكز البيانات وفرض ضغطاً متزايداً على استهلاك الطاقة الكلي وإدارة الموارد.
+            </p>
+            <p>
+              في هذا السياق، يتطلب اتخاذ القرارات التقنية والمؤسسية الموازنة بين سرعة الاستجابة والقدرة الحاسوبية من جهة، وكفاءة الطاقة واستدامة تشغيل الخوادم من جهة أخرى، مع مراعاة الفروق بين الأجيال السابقة للخوادم والخوادم الحديثة ودور المسرعات المتخصصة.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-950/30 px-4 py-3 text-xs text-purple-200">
+          <span><strong>إعداد الطالب:</strong> عبد المجيد محمد عبد المجيد — <strong>الفصل:</strong> 2/9</span>
+          <span><strong>المدرسة:</strong> مدرسة محلة الدمنة الثانوية المشتركة — <strong>إدارة شرق المنصورة التعليمية / محافظة الدقهلية</strong></span>
+        </div>
+      </article>
+
+      <!-- Research 4 Card: إسلام أحمد عبد الغفار -->
+      <article data-research="r4" data-keywords="البحث الرابع إسلام أحمد عبد الغفار قانون مور وطاقة الخوادم البوابات العازلة التسرب الكثافة الحرارية اتخاذ القرار المستند للبيانات" class="research-card rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <span class="rounded-full bg-purple-600/25 border border-purple-400/40 px-3.5 py-1 text-xs font-extrabold text-purple-200">
+            البحث الرابع
+          </span>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-purple-200">
+            <span class="rounded-lg bg-purple-900/50 border border-purple-400/40 px-3 py-1 font-extrabold text-white">إعداد الطالب: إسلام أحمد عبد الغفار</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">الفصل: 2/9</span>
+            <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">مدرسة محلة الدمنة الثانوية المشتركة</span>
+          </div>
+        </div>
+
+        <h3 class="text-lg sm:text-2xl font-extrabold text-white mb-5">
+          قانون مور وطاقة الخوادم بين كفاءة المعالجات والطلب المتزايد على الحوسبة
+        </h3>
+
+        <div class="space-y-5 text-sm sm:text-base leading-relaxed text-purple-100/90">
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">1. شرح مراحل تطور تكنولوجيا المعلومات (IT)</h4>
+            <p class="mb-2">
+              يرتبط تطور تكنولوجيا المعلومات (IT) منذ الصمامات المفرغة مروراً بالترانزستور والدوائر المتكاملة وصولاً إلى المعالجات الدقيقة بمسار قانون مور، حيث أدى تصغير أبعاد الترانزستورات وزيادة كثافتها على الرقائق إلى خفض طاقة التبديل للعملية الحسابية الواحدة في الأجيال السابقة مقارنة بالحواسيب المبكرة مرتفعة الاستهلاك الحراري والكهربائي.
+            </p>
+            <p class="mb-2">
+              فبينما كانت الصمامات المفرغة تتطلب قدراً كبيراً من الطاقة لتسخين الفتائل وتوليد حرارة عالية مقابل عدد محدود من العمليات، أتاح الترانزستور ثم الدوائر المتكاملة والمعالجات الدقيقة دمج ملايين ومليارات الترانزستورات في مساحة صغيرة مع تحسين كفاءة الطاقة لكل عملية حسابية.
+            </p>
+            <p>
+              ومع اقتراب التصغير التقليدي من حدود فيزيائية مثل تيارات التسرب والارتفاع الحراري الناتج عن كثافة الدوائر، أصبحت كفاءة استهلاك الطاقة في الخوادم تعتمد على المعمارية المتقدمة وتوزيع الأحمال الحسابية لا على مجرد تقليص الحجم الهندسي وحده. فكلما قلت سماكة البوابات العازلة وطول قنوات الترانزستور، زادت احتمالية تسرب التيار الكهربائي حتى في وضع السكون، كما ترتفع الكثافة الحرارية داخل الشريحة مما يستدعي أنظمة تبريد متطورة وإدارة دقيقة لجهد التشغيل والتردد.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-base sm:text-lg font-bold text-purple-300 mb-2">2. التغيرات الاجتماعية واتخاذ القرارات في ظل الحوسبة ومراكز البيانات</h4>
+            <p class="mb-2">
+              أحدث توسع تكنولوجيا المعلومات والخدمات الرقمية والحوسبة السحابية والذكاء الاصطناعي تحولات اجتماعية واسعة في أنماط العمل والتواصل والوصول إلى المعرفة، مما رفع حجم الطلب على الخوادم ومراكز البيانات وفرض ضغطاً متزايداً على استهلاك الطاقة الكلي وإدارة الموارد.
+            </p>
+            <p class="mb-2">
+              وقد أدى انتشار التطبيقات السحابية والمنصات الرقمية والخدمات المعتمدة على الذكاء الاصطناعي إلى تشغيل خوادم ومراكز بيانات على مدار الساعة لتلبية ملايين الطلبات المتزامنة، وهو ما يجعل إجمالي الطاقة المستهلكة في نمو مستمر رغم تحسن كفاءة الأداء لكل واط في المعالجات الحديثة.
+            </p>
+            <p>
+              في هذا السياق، يتطلب اتخاذ القرارات التقنية والمؤسسية الموازنة بين سرعة الاستجابة والقدرة الحاسوبية من جهة، وكفاءة الطاقة واستدامة تشغيل الخوادم من جهة أخرى، مع مراعاة الفروق بين الأجيال السابقة للخوادم والخوادم الحديثة ودور المسرعات المتخصصة. فالاعتماد على اتخاذ القرار المستند للبيانات يتيح قياس الأحمال الفعلية، وجدولة المهام بكفاءة، واختيار العتاد المناسب سواء المعالجات العامة أو المسرعات المتخصصة للأحمال المكثفة بما يحد من الهدر الطاقي ويعزز استدامة البنية الرقمية.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-950/30 px-4 py-3 text-xs text-purple-200">
+          <span><strong>إعداد الطالب:</strong> إسلام أحمد عبد الغفار — <strong>الفصل:</strong> 2/9</span>
+          <span><strong>المدرسة:</strong> مدرسة محلة الدمنة الثانوية المشتركة — <strong>إدارة شرق المنصورة التعليمية / محافظة الدقهلية</strong></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Research 5: Collaborative Web Axes (عمر محمد السيد إسماعيل) -->
+    <section id="fifth-research" data-research="r5" data-keywords="البحث الخامس عمر محمد السيد إسماعيل تعاون الطلاب الخمسة المخطط الزمني تضاعف الترانزستورات استطلاع الرأي 2010-2025 SPECpower_ssj2008 GPU TPU" class="research-card mb-14 rounded-3xl border border-purple-400/35 bg-gradient-to-b from-[#150f29]/95 to-[#0c0817]/95 p-6 sm:p-8 lg:p-10 shadow-violetStrong">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span class="rounded-full bg-purple-600/30 border border-purple-300/50 px-4 py-1 text-xs font-extrabold text-purple-100">
+          البحث الخامس • المحاور الخمسة المجمعة
+        </span>
+        <div class="flex flex-wrap items-center gap-2 text-xs text-purple-200">
+          <span class="rounded-lg bg-purple-900/60 border border-purple-400/40 px-3 py-1 font-extrabold text-white">إعداد الطالب: عمر محمد السيد إسماعيل</span>
+          <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">الفصل: 2/9</span>
+          <span class="rounded-lg bg-black/60 border border-purple-500/25 px-3 py-1">مدرسة محلة الدمنة الثانوية المشتركة</span>
+        </div>
+      </div>
+
+      <h2 class="text-xl sm:text-3xl font-black text-white mb-3">
+        تعاون الطلاب الخمسة في بناء موقع قانون مور وطاقة الخوادم
+      </h2>
+      <p class="text-sm sm:text-base leading-relaxed text-purple-100/90 mb-8 max-w-4xl">
+        تعاون الطلاب الخمسة في تجميع صفحات الويب لبناء موقع موحد يستعرض تطور الحواسيب، والحدود الفيزيائية لقانون مور، ونمو مراكز البيانات، ومقارنة الخوادم والمعالجات المتخصصة.
+      </p>
+
+      <!-- Axis 1: Timeline -->
+      <div class="mb-8 rounded-2xl border border-purple-500/25 bg-[#0a0714]/80 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600/30 text-xs font-black text-purple-200">1</span>
+          <h3 class="text-base sm:text-xl font-extrabold text-purple-200">
+            المحور الأول: مراحل تطور الحواسيب وكفاءة الطاقة والمخطط الزمني (Timeline)
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-purple-100/85 mb-5">
+          يشرح هذا المحور مراحل تطور الحواسيب من الأربعينيات حتى اليوم عبر الصمامات المفرغة، والترانزستور، والدوائر المتكاملة، والمعالجات الدقيقة، مع توضيح كيفية تغير كفاءة الطاقة لكل عملية حسابية في كل مرحلة ضمن مخطط زمني يبرز الانتقال من الأنظمة ضخمة الاستهلاك إلى الدوائر الدقيقة الأعلى كفاءة في التنفيذ الحسابي.
+        </p>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-purple-500/25 bg-purple-950/25 p-4">
+            <div class="text-xs font-black text-purple-400">الأربعينيات</div>
+            <div class="mt-1 text-sm font-extrabold text-white">الصمامات المفرغة</div>
+            <p class="mt-2 text-xs leading-relaxed text-purple-200/80">
+              حجم ضخم وتسخين مستمر للخيوط المعدنية لإنتاج الإلكترونات، مع استهلاك مرتفع جداً للطاقة لكل عملية حسابية وأعطال حرارية متكررة.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-purple-500/25 bg-purple-950/25 p-4">
+            <div class="text-xs font-black text-purple-400">أواخر الأربعينيات – الخمسينيات</div>
+            <div class="mt-1 text-sm font-extrabold text-white">الترانزستور</div>
+            <p class="mt-2 text-xs leading-relaxed text-purple-200/80">
+              تبديل الإشارات الكهربائية في أشباه الموصلات دون تسخين الفتائل، مما خفّض طاقة العملية الحسابية بشكل كبير ورفع الاعتمادية.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-purple-500/25 bg-purple-950/25 p-4">
+            <div class="text-xs font-black text-purple-400">الدوائر المتكاملة (ICs)</div>
+            <div class="mt-1 text-sm font-extrabold text-white">تجميع المكونات على رقاقة</div>
+            <p class="mt-2 text-xs leading-relaxed text-purple-200/80">
+              دمج عدة ترانزستورات ومكونات على رقاقة واحدة، مما قلّص مسافات نقل الإشارة وخفّض السعات الطفيلية والفاقد الطاقي.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-purple-400/40 bg-purple-900/30 p-4">
+            <div class="text-xs font-black text-purple-300">المعالجات الدقيقة وقانون مور</div>
+            <div class="mt-1 text-sm font-extrabold text-white">ملايين ومليارات الترانزستورات</div>
+            <p class="mt-2 text-xs leading-relaxed text-purple-100/90">
+              انخفاض طاقة التبديل للعملية الواحدة في الأجيال المتعاقبة، يقابله تزايد تحديات التسرب والحرارة وتضاعف أحمال الخوادم.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Axis 2: Physical Limits & Transistor Doubling -->
+      <div class="mb-8 rounded-2xl border border-purple-500/25 bg-[#0a0714]/80 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600/30 text-xs font-black text-purple-200">2</span>
+          <h3 class="text-base sm:text-xl font-extrabold text-purple-200">
+            المحور الثاني: الحدود الفيزيائية لقانون مور وتضاعف الترانزستورات
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-purple-100/85">
+          يحلل أثر الحدود الفيزيائية التي تهدد استمرار قانون مور وعلى رأسها تيارات التسرب والحرارة الناتجة عن ارتفاع الكثافة على استهلاك الطاقة في معالجات الخوادم الحديثة، مدعوماً بالرسم البياني التفاعلي أدناه الذي يوضح تضاعف الترانزستورات وتصاعد الأثر الحراري والتسرب.
+        </p>
+      </div>
+
+      <!-- Axis 3: Poll & Digital/Cloud/AI Growth (2010-2025) -->
+      <div id="poll-section" class="mb-8 rounded-2xl border border-purple-400/35 bg-[#0d081a]/90 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600/30 text-xs font-black text-purple-200">3</span>
+          <h3 class="text-base sm:text-xl font-extrabold text-purple-200">
+            المحور الثالث: استطلاع الرأي ونمو الخدمات الرقمية ومراكز البيانات (2010–2025)
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-purple-100/85 mb-5">
+          استطلاع رأي إلكتروني حول مدى اعتماد الأفراد اليومي على الخدمات الرقمية والسحابية، وتقييم أثر نمو الطلب على السحابة والذكاء الاصطناعي بين عامي 2010 و2025 في رفع الاستهلاك الكلي للطاقة في مراكز البيانات.
+        </p>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <!-- Poll Options -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="text-sm font-extrabold text-white">ما مدى اعتمادك اليومي على الخدمات السحابية والرقمية والذكاء الاصطناعي مقارنة بعام 2010؟</div>
+
+            <button type="button" data-poll="high" class="poll-option-btn w-full text-right rounded-2xl border border-purple-500/30 bg-black/50 p-3.5 hover:border-purple-400 hover:bg-purple-950/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-purple-100">
+                <span>اعتماد مكثف جداً (سحابة، بث عالي الدقة، أدوات ذكاء اصطناعي يومية)</span>
+                <span class="text-purple-300">تصويت</span>
+              </div>
+            </button>
+
+            <button type="button" data-poll="medium" class="poll-option-btn w-full text-right rounded-2xl border border-purple-500/30 bg-black/50 p-3.5 hover:border-purple-400 hover:bg-purple-950/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-purple-100">
+                <span>اعتماد متوسط ومستمر (تخزين سحابي، تطبيقات تعليمية وتواصل مستمر)</span>
+                <span class="text-purple-300">تصويت</span>
+              </div>
+            </button>
+
+            <button type="button" data-poll="moderate" class="poll-option-btn w-full text-right rounded-2xl border border-purple-500/30 bg-black/50 p-3.5 hover:border-purple-400 hover:bg-purple-950/40 transition cursor-pointer">
+              <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-purple-100">
+                <span>اعتماد مرحلي أو محدود (استخدام أساسي متقطع للخدمات الرقمية)</span>
+                <span class="text-purple-300">تصويت</span>
+              </div>
+            </button>
+
+            <div id="pollFeedback" class="text-xs font-bold text-purple-300 pt-1"></div>
+          </div>
+
+          <!-- Live Poll Bars -->
+          <div class="lg:col-span-5 rounded-2xl border border-purple-500/25 bg-black/55 p-4 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs sm:text-sm font-extrabold text-purple-200">نتائج الاستطلاع التفاعلي</span>
+              <span id="totalVotesBadge" class="rounded-full bg-purple-700/40 px-2.5 py-0.5 text-xs font-bold text-purple-100">0 صوت</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs text-purple-200">
+                <span>اعتماد مكثف جداً (AI + سحابة)</span>
+                <span id="pctHigh">0%</span>
+              </div>
+              <div class="h-3 w-full overflow-hidden rounded-full bg-purple-950">
+                <div id="barHigh" class="h-full rounded-full bg-gradient-to-r from-purple-500 to-fuchsia-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs text-purple-200">
+                <span>اعتماد متوسط ومستمر</span>
+                <span id="pctMedium">0%</span>
+              </div>
+              <div class="h-3 w-full overflow-hidden rounded-full bg-purple-950">
+                <div id="barMedium" class="h-full rounded-full bg-gradient-to-r from-violet-600 to-purple-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs text-purple-200">
+                <span>اعتماد مرحلي أو محدود</span>
+                <span id="pctModerate">0%</span>
+              </div>
+              <div class="h-3 w-full overflow-hidden rounded-full bg-purple-950">
+                <div id="barModerate" class="h-full rounded-full bg-gradient-to-r from-purple-800 to-violet-500 transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <p class="text-xs leading-relaxed text-purple-200/80 border-t border-purple-500/20 pt-3">
+              بين عامي 2010 و2025، أدى تزايد الاعتماد اليومي على السحابة والذكاء الاصطناعي إلى تشغيل الخوادم على مدار الساعة وتكثيف الأحمال مما يضغط على إجمالي طاقة مراكز البيانات.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Axis 4: 2010 Server vs Modern Server & SPECpower_ssj2008 -->
+      <div class="mb-8 rounded-2xl border border-purple-500/25 bg-[#0a0714]/80 p-5 sm:p-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600/30 text-xs font-black text-purple-200">4</span>
+          <h3 class="text-base sm:text-xl font-extrabold text-purple-200">
+            المحور الرابع: مقارنة خادم عام 2010 بخادم حديث ومقياس SPECpower_ssj2008
+          </h3>
+        </div>
+        <p class="text-xs sm:text-sm leading-relaxed text-purple-100/85 mb-4">
+          مقارنة بين خادم من طراز محدد عام 2010 وخادم حديث من حيث الأداء والذاكرة واستهلاك الطاقة بالاعتماد على مقياس الأداء لكل واط مثل <span dir="ltr" class="font-mono text-purple-300">SPECpower_ssj2008</span> مع تقييم موثوقية المصادر.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-purple-500/25">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-purple-950/75 text-purple-200">
+              <tr>
+                <th class="p-3.5 font-extrabold">محور المقارنة</th>
+                <th class="p-3.5 font-extrabold">خادم عام 2010</th>
+                <th class="p-3.5 font-extrabold">خادم حديث</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-purple-500/15 bg-black/45 text-purple-100">
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">الأداء والذاكرة والقدرة لكل واط</td>
+                <td class="p-3.5">أداء وذاكرة أقل مع كفاءة أداء لكل واط أضعف وفق مقياس SPECpower_ssj2008</td>
+                <td class="p-3.5">أداء وسعة ذاكرة أعلى بكثير مع كفاءة أداء لكل واط متقدمة في ظروف التشغيل المتنوعة</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">التبريد والتصميم</td>
+                <td class="p-3.5">تصميم تقليدي يعتمد غالباً على تبريد الهواء المباشر وتوزيع حراري أبسط</td>
+                <td class="p-3.5">تصميم عالي الكثافة يعتمد على إدارة تدفق الهواء المتقدمة وحلول التبريد الحديثة</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-bold text-purple-300">البرمجيات وإدارة الموارد</td>
+                <td class="p-3.5">إدارة أحمال وموارد أقل مرونة مقارنة بالبيئات الافتراضية والموزعة الحديثة</td>
+                <td class="p-3.5">برمجيات متقدمة للجدولة والمحاكاة الافتراضية وخفض الطاقة في فترات انخفاض الحمل</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Axis 5: Specialized Processors (GPU/TPU) & Alternatives -->
+      <div class="rounded-2xl border border-purple-500/25 bg-[#0a0714]/80 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-purple-600/30 text-xs font-black text-purple-200">5</span>
+            <h3 class="text-base sm:text-xl font-extrabold text-purple-200">
+              المحور الخامس: المعالجات المتخصصة (GPU/TPU) وتقييم البدائل
+            </h3>
+          </div>
+
+          <!-- Interactive Filter for Alternatives -->
+          <div class="flex flex-wrap gap-1.5" id="altFilterBtns">
+            <button data-alt="all" class="alt-btn rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-bold text-white cursor-pointer">الكل</button>
+            <button data-alt="gpu" class="alt-btn rounded-lg border border-purple-500/30 bg-black/50 px-3 py-1.5 text-xs font-bold text-purple-200 cursor-pointer">GPU / TPU</button>
+            <button data-alt="arch" class="alt-btn rounded-lg border border-purple-500/30 bg-black/50 px-3 py-1.5 text-xs font-bold text-purple-200 cursor-pointer">المعمارية والبرمجيات</button>
+            <button data-alt="cool" class="alt-btn rounded-lg border border-purple-500/30 bg-black/50 px-3 py-1.5 text-xs font-bold text-purple-200 cursor-pointer">التبريد والإدارة</button>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm leading-relaxed text-purple-100/85 mb-4">
+          تقييم دور المعالجات المتخصصة مثل <span dir="ltr" class="font-mono text-purple-300">GPU</span> و <span dir="ltr" class="font-mono text-purple-300">TPU</span> في تحسين كفاءة استهلاك الطاقة في الخوادم بعد تباطؤ قانون مور، وتوضيح حدودها ومتطلبات برمجتها وتخصص أحمالها.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-purple-500/25">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-purple-950/75 text-purple-200">
+              <tr>
+                <th class="p-3.5 font-extrabold">البديل التقني</th>
+                <th class="p-3.5 font-extrabold">الأثر على الطاقة</th>
+                <th class="p-3.5 font-extrabold">العوائق والحدود</th>
+              </tr>
+            </thead>
+            <tbody id="alternativesTableBody" class="divide-y divide-purple-500/15 bg-black/45 text-purple-100">
+              <tr data-alt-row="gpu">
+                <td class="p-3.5 font-bold text-purple-300">المعالجات المتخصصة (GPU / TPU)</td>
+                <td class="p-3.5">كفاءة عالية في العمليات المتوازية والذكاء الاصطناعي مقابل قدرة حرارية مرتفعة</td>
+                <td class="p-3.5">محدودية المرونة خارج الأحمال المتخصصة وتكلفة التكامل والتبريد</td>
+              </tr>
+              <tr data-alt-row="arch">
+                <td class="p-3.5 font-bold text-purple-300">تطوير المعمارية والبرمجيات</td>
+                <td class="p-3.5">تحسين استغلال الموارد وخفض الهدر الطاقي أثناء فترات الخمول</td>
+                <td class="p-3.5">الحاجة إلى إعادة تحسين الخوارزميات والأنظمة البرمجية القائمة</td>
+              </tr>
+              <tr data-alt-row="cool">
+                <td class="p-3.5 font-bold text-purple-300">تحديث التبريد وإدارة مراكز البيانات</td>
+                <td class="p-3.5">تقليل الفاقد الحراري ودعم استقرار التشغيل عند الكثافات العالية</td>
+                <td class="p-3.5">تكاليف البنية التحتية والتشغيل والصيانة في مراكز البيانات</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-purple-500/20 bg-purple-950/35 px-4 py-3 text-xs text-purple-200">
+          <span><strong>إعداد الطالب:</strong> عمر محمد السيد إسماعيل — <strong>الفصل:</strong> 2/9</span>
+          <span><strong>المدرسة:</strong> مدرسة محلة الدمنة الثانوية المشتركة — <strong>إدارة شرق المنصورة التعليمية / محافظة الدقهلية</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Canvas Charts Lab -->
+    <section id="charts-lab" class="mb-14 space-y-6">
+      <div class="border-b border-purple-500/25 pb-4">
+        <span class="text-xs font-bold text-purple-400">محاكاة تفاعلية بالرسوم البيانية</span>
+        <h2 class="text-xl sm:text-3xl font-black text-white mt-1">تضاعف الترانزستورات، التحديات الحرارية، وكفاءة الخوادم</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Chart 1: Transistor Doubling vs Leakage/Thermal -->
+        <div class="rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-purple-200">نمو الترانزستورات وتصاعد التسرب والحرارة</h3>
+            <label class="flex items-center gap-2 text-xs text-purple-300">
+              <span>حدة التسرب الحراري:</span>
+              <input id="leakageSlider" type="range" min="1" max="10" value="6" class="accent-purple-500 cursor-pointer" />
+              <span id="leakageVal" class="font-bold text-white">6</span>
+            </label>
+          </div>
+          <p class="text-xs text-purple-200/80 mb-4">
+            يوضح كيف يؤدي تضاعف الكثافة إلى ارتفاع الحرارة وتيارات التسرب الساكنة في العقد النانوية المتقدمة.
+          </p>
+          <div class="h-64 w-full rounded-2xl border border-purple-500/20 bg-[#080611] p-2">
+            <canvas id="transistorChartCanvas" class="h-full w-full"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Server 2010 vs Modern & SPECpower_ssj2008 -->
+        <div class="rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-purple-200">مقارنة خادم 2010 والخادم الحديث (SPECpower_ssj2008)</h3>
+            <span class="rounded-lg bg-purple-950/80 border border-purple-500/30 px-2.5 py-1 text-[11px] font-bold text-purple-300">أداء / واط</span>
+          </div>
+          <p class="text-xs text-purple-200/80 mb-4">
+            مقارنة توضيحية للأداء والذاكرة وكفاءة الأداء لكل واط (SPECpower_ssj2008) مقابل إجمالي حمل مركز البيانات المتنامي.
+          </p>
+          <div class="h-64 w-full rounded-2xl border border-purple-500/20 bg-[#080611] p-2">
+            <canvas id="serverComparisonCanvas" class="h-full w-full"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- References Section -->
+    <section id="references" class="rounded-3xl border border-purple-500/30 bg-[#120d22]/90 p-6 sm:p-8">
+      <h2 class="text-xl sm:text-2xl font-black text-white mb-5">المصادر والمراجع المجمعة للأبحاث الخمسة</h2>
+      <ol class="grid grid-cols-1 gap-3.5 md:grid-cols-2 text-xs sm:text-sm leading-relaxed text-purple-100/90 list-decimal list-inside">
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>حشر المزيد من المكونات في الدوائر المتكاملة.</strong> مجلة الإلكترونيات (Electronics) — المؤلف: غوردون إي. مور (1965).
+        </li>
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>تصميم ترانزستورات MOSFET المزروعة بالأيونات ذات الأبعاد الفيزيائية الصغيرة جداً.</strong> مجلة IEEE لدوائر الحالة الصلبة (IEEE Journal of Solid-State Circuits) — المؤلف: آر. إتش دينارد وآخرون (1974).
+        </li>
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>معمارية الحاسوب: منهج كمي.</strong> المؤلف: جون إل. هينيسي وديفيد إيه. باترسون (2019).
+        </li>
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>الكهرباء: التحليل والتوقعات لمراكز البيانات وشبكات نقل البيانات.</strong> المؤلف: وكالة الطاقة الدولية (IEA).
+        </li>
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>تطور تكنولوجيا المعلومات والتحول الاجتماعي — الدرس 1-1-1 تكنولوجيا المعلومات والاتصالات والتعليم الفني.</strong> المؤلف: وزارة التربية والتعليم.
+        </li>
+        <li class="rounded-2xl border border-purple-500/20 bg-black/45 p-3.5">
+          <strong>معيار الأداء لكل واط للخوادم — مواصفات وتقارير SPECpower_ssj2008.</strong> المؤلف: مجلس معايير الأداء القياسي.
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 mt-12 border-t border-purple-500/25 bg-[#06060b] py-8 px-4 sm:px-6 text-center text-xs sm:text-sm text-purple-300/85">
+    <div class="mx-auto max-w-5xl space-y-3">
+      <p class="font-extrabold text-purple-200">
+        مشروع: البرمجة والذكاء الاصطناعي • الصف الثاني البكالوريا 2026/2027 • الفصل 2/9
+      </p>
+      <p>
+        مدرسة محلة الدمنة الثانوية المشتركة — إدارة شرق المنصورة التعليمية — محافظة الدقهلية
+      </p>
+      <div class="mx-auto max-w-md rounded-2xl border border-purple-500/25 bg-purple-950/25 p-4 text-right text-xs sm:text-sm text-purple-100">
+        <div class="mb-2 font-extrabold text-purple-300 text-center">أسماء الطلاب</div>
+        <ol class="space-y-1 list-none pr-0">
+          <li class="font-bold text-white">1- عبد الرحمن سمير محمد الجلدي ⚡👑 (قائد الفريق / Leader)</li>
+          <li>2- عبد المجيد محمد عبد المجيد</li>
+          <li>3- إسلام أحمد عبد الغفار</li>
+          <li>4- أحمد إيهاب</li>
+          <li>5- عمر محمد السيد إسماعيل</li>
+        </ol>
+      </div>
+      <p class="pt-2 text-sm sm:text-base font-black text-purple-200">
+        انشاء الموقع عبدالرحمن سمير محمد الجلدي
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. LIGHTNING & ELECTRIC SPARK ENGINE
+      // ==========================================
+      const boltLeft = document.getElementById('boltSvgLeft');
+      const boltRight = document.getElementById('boltSvgRight');
+      const skyFlash = document.getElementById('skyFlashOverlay');
+      const triggerBtn = document.getElementById('triggerLightningBtn');
+      const toggleAmbientBtn = document.getElementById('toggleAmbientLightningBtn');
+      const sparkCanvas = document.getElementById('sparkCanvas');
+      const sparkCtx = sparkCanvas ? sparkCanvas.getContext('2d') : null;
+
+      let ambientEnabled = true;
+      let ambientTimer = null;
+      let sparks = [];
+
+      function resizeSparkCanvas() {
+        if (!sparkCanvas) return;
+        sparkCanvas.width = window.innerWidth;
+        sparkCanvas.height = window.innerHeight;
+      }
+
+      function spawnSparks(originX, originY, count = 24) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * 5.5;
+          sparks.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.025 + Math.random() * 0.035,
+            size: 1.5 + Math.random() * 2.5
+          });
+        }
+      }
+
+      function triggerLightningStrike() {
+        // Trigger sky flash
+        if (skyFlash) {
+          skyFlash.classList.remove('lightning-flash-active');
+          void skyFlash.offsetWidth;
+          skyFlash.classList.add('lightning-flash-active');
+        }
+
+        // Choose left or right or both bolts
+        const choice = Math.random();
+        const boltsToStrike = [];
+        if (choice < 0.45 && boltLeft) boltsToStrike.push(boltLeft);
+        else if (choice < 0.85 && boltRight) boltsToStrike.push(boltRight);
+        else {
+          if (boltLeft) boltsToStrike.push(boltLeft);
+          if (boltRight) boltsToStrike.push(boltRight);
+        }
+
+        boltsToStrike.forEach((bolt) => {
+          bolt.classList.remove('bolt-strike-anim');
+          void bolt.offsetWidth;
+          bolt.classList.add('bolt-strike-anim');
+          const rect = bolt.getBoundingClientRect();
+          spawnSparks(rect.left + rect.width * 0.5, rect.top + rect.height * 0.45, 22);
+        });
+      }
+
+      function animateSparksAndAmbient() {
+        if (sparkCtx && sparkCanvas) {
+          sparkCtx.clearRect(0, 0, sparkCanvas.width, sparkCanvas.height);
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.08;
+            s.life -= s.decay;
+
+            if (s.life <= 0) {
+              sparks.splice(i, 1);
+              continue;
+            }
+
+            sparkCtx.save();
+            sparkCtx.globalAlpha = Math.max(0, s.life);
+            sparkCtx.fillStyle = s.life > 0.5 ? '#f3e8ff' : '#a855f7';
+            sparkCtx.shadowBlur = 12;
+            sparkCtx.shadowColor = '#c084fc';
+            sparkCtx.beginPath();
+            sparkCtx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+            sparkCtx.fill();
+            sparkCtx.restore();
+          }
+        }
+        requestAnimationFrame(animateSparksAndAmbient);
+      }
+
+      function scheduleAmbientLightning() {
+        clearTimeout(ambientTimer);
+        if (!ambientEnabled) return;
+        const delay = 5500 + Math.random() * 6500;
+        ambientTimer = setTimeout(() => {
+          if (ambientEnabled) {
+            triggerLightningStrike();
+          }
+          scheduleAmbientLightning();
+        }, delay);
+      }
+
+      if (triggerBtn) {
+        triggerBtn.addEventListener('click', () => {
+          triggerLightningStrike();
+        });
+      }
+
+      if (toggleAmbientBtn) {
+        toggleAmbientBtn.addEventListener('click', () => {
+          ambientEnabled = !ambientEnabled;
+          toggleAmbientBtn.setAttribute('aria-pressed', String(ambientEnabled));
+          toggleAmbientBtn.textContent = ambientEnabled ? 'البرق: نشط ⚡' : 'البرق: متوقف';
+          if (ambientEnabled) {
+            scheduleAmbientLightning();
+            triggerLightningStrike();
+          } else {
+            clearTimeout(ambientTimer);
+          }
+        });
+      }
+
+      // ==========================================
+      // 2. RESEARCH FILTER & SEARCH BAR
+      // ==========================================
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const searchInput = document.getElementById('searchInput');
+      const researchCards = document.querySelectorAll('.research-card');
+
+      let currentFilter = 'all';
+      let currentSearch = '';
+
+      function applyResearchFilter() {
+        const term = currentSearch.trim().toLowerCase();
+
+        researchCards.forEach((card) => {
+          const rKey = card.getAttribute('data-research');
+          const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          const textContent = (card.textContent || '').toLowerCase();
+
+          const matchesTab = currentFilter === 'all' || rKey === currentFilter;
+          const matchesSearch = !term || keywords.includes(term) || textContent.includes(term);
+
+          if (matchesTab && matchesSearch) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.getAttribute('data-filter') || 'all';
+          filterTabs.forEach((t) => {
+            t.classList.remove('bg-purple-600', 'text-white', 'shadow-violetGlow');
+            t.classList.add('bg-black/50', 'text-purple-200', 'border', 'border-purple-500/30');
+          });
+          tab.classList.remove('bg-black/50', 'text-purple-200', 'border', 'border-purple-500/30');
+          tab.classList.add('bg-purple-600', 'text-white', 'shadow-violetGlow');
+          applyResearchFilter();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          currentSearch = e.target.value || '';
+          applyResearchFilter();
+        });
+      }
+
+      // ==========================================
+      // 3. FIFTH RESEARCH AXIS 5 ALTERNATIVES FILTER
+      // ==========================================
+      const altButtons = document.querySelectorAll('.alt-btn');
+      const altRows = document.querySelectorAll('#alternativesTableBody tr');
+
+      altButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedAlt = btn.getAttribute('data-alt');
+          altButtons.forEach((b) => {
+            b.classList.remove('bg-purple-600', 'text-white');
+            b.classList.add('bg-black/50', 'text-purple-200', 'border', 'border-purple-500/30');
+          });
+          btn.classList.remove('bg-black/50', 'text-purple-200', 'border', 'border-purple-500/30');
+          btn.classList.add('bg-purple-600', 'text-white');
+
+          altRows.forEach((row) => {
+            const rowKey = row.getAttribute('data-alt-row');
+            if (selectedAlt === 'all' || selectedAlt === rowKey) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // ==========================================
+      // 4. INTERACTIVE POLL (2010–2025)
+      // ==========================================
+      const pollVotes = {
+        high: 18,
+        medium: 11,
+        moderate: 4
+      };
+
+      const pollButtons = document.querySelectorAll('.poll-option-btn');
+      const pollFeedback = document.getElementById('pollFeedback');
+      const totalVotesBadge = document.getElementById('totalVotesBadge');
+      const pctHigh = document.getElementById('pctHigh');
+      const pctMedium = document.getElementById('pctMedium');
+      const pctModerate = document.getElementById('pctModerate');
+      const barHigh = document.getElementById('barHigh');
+      const barMedium = document.getElementById('barMedium');
+      const barModerate = document.getElementById('barModerate');
+
+      function renderPollResults() {
+        const total = pollVotes.high + pollVotes.medium + pollVotes.moderate;
+        const pHigh = total ? Math.round((pollVotes.high / total) * 100) : 0;
+        const pMed = total ? Math.round((pollVotes.medium / total) * 100) : 0;
+        const pMod = total ? Math.max(0, 100 - pHigh - pMed) : 0;
+
+        if (totalVotesBadge) totalVotesBadge.textContent = `${total} صوت`;
+        if (pctHigh) pctHigh.textContent = `${pHigh}%`;
+        if (pctMedium) pctMedium.textContent = `${pMed}%`;
+        if (pctModerate) pctModerate.textContent = `${pMod}%`;
+
+        if (barHigh) barHigh.style.width = `${pHigh}%`;
+        if (barMedium) barMedium.style.width = `${pMed}%`;
+        if (barModerate) barModerate.style.width = `${pMod}%`;
+      }
+
+      pollButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-poll');
+          if (choice && Object.prototype.hasOwnProperty.call(pollVotes, choice)) {
+            pollVotes[choice] += 1;
+            renderPollResults();
+            if (pollFeedback) {
+              pollFeedback.textContent = 'تم تسجيل صوتك بنجاح! يوضح هذا التوسع كيف يزيد الطلب اليومي على السحابة والذكاء الاصطناعي من حمل الخوادم.';
+            }
+          }
+        });
+      });
+
+      // ==========================================
+      // 5. RESPONSIVE CANVAS CHARTS
+      // ==========================================
+      const transistorCanvas = document.getElementById('transistorChartCanvas');
+      const serverCanvas = document.getElementById('serverComparisonCanvas');
+      const leakageSlider = document.getElementById('leakageSlider');
+      const leakageVal = document.getElementById('leakageVal');
+
+      function drawTransistorChart() {
+        if (!transistorCanvas) return;
+        const parent = transistorCanvas.parentElement;
+        if (!parent) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const width = parent.clientWidth - 16;
+        const height = parent.clientHeight - 16;
+        if (width <= 0 || height <= 0) return;
+
+        transistorCanvas.width = width * dpr;
+        transistorCanvas.height = height * dpr;
+
+        const ctx = transistorCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const leakFactor = leakageSlider ? Number(leakageSlider.value) : 6;
+        if (leakageVal) leakageVal.textContent = String(leakFactor);
+
+        const eras = ['1975', '1990', '2005', '2015', '2025'];
+        const pad = { top: 24, right: 20, bottom: 34, left: 36 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        // Grid lines
+        ctx.strokeStyle = 'rgba(168, 85, 247, 0.16)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.top + (plotH / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(width - pad.right, y);
+          ctx.stroke();
+        }
+
+        // Curve 1: Transistor Density Growth (Purple glow)
+        const densityVals = [0.08, 0.2, 0.42, 0.72, 1.0];
+        ctx.strokeStyle = '#c084fc';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        densityVals.forEach((val, idx) => {
+          const x = pad.left + (plotW / (eras.length - 1)) * idx;
+          const y = pad.top + plotH * (1 - val * 0.92);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Curve 2: Leakage & Thermal Penalty influenced by slider
+        const scaleLeak = leakFactor / 10;
+        const heatVals = [0.05, 0.12, 0.28, 0.56 * scaleLeak + 0.2, 0.88 * scaleLeak + 0.12];
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        heatVals.forEach((rawVal, idx) => {
+          const clamped = Math.min(1, rawVal);
+          const x = pad.left + (plotW / (eras.length - 1)) * idx;
+          const y = pad.top + plotH * (1 - clamped * 0.92);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Labels
+        ctx.fillStyle = '#e9d5ff';
+        ctx.font = 'bold 11px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        eras.forEach((label, idx) => {
+          const x = pad.left + (plotW / (eras.length - 1)) * idx;
+          ctx.fillText(label, x, height - 10);
+        });
+
+        // Legend text
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#c084fc';
+        ctx.fillText('— كثافة الترانزستورات (قانون مور)', width - pad.right, 14);
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText('-- التسرب والحرارة النانوية', pad.left + 165, 14);
+      }
+
+      function drawServerComparisonChart() {
+        if (!serverCanvas) return;
+        const parent = serverCanvas.parentElement;
+        if (!parent) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const width = parent.clientWidth - 16;
+        const height = parent.clientHeight - 16;
+        if (width <= 0 || height <= 0) return;
+
+        serverCanvas.width = width * dpr;
+        serverCanvas.height = height * dpr;
+
+        const ctx = serverCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, width, height);
+
+        const metrics = [
+          { label: 'الأداء والذاكرة', v2010: 22, vModern: 92 },
+          { label: 'كفاءة/واط (SPECpower)', v2010: 25, vModern: 88 },
+          { label: 'الطلب الكلي للمركز', v2010: 30, vModern: 96 }
+        ];
+
+        const pad = { top: 26, right: 16, bottom: 36, left: 16 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+        const groupW = plotW / metrics.length;
+        const barW = Math.min(28, groupW * 0.24);
+
+        metrics.forEach((m, idx) => {
+          const centerX = pad.left + groupW * idx + groupW * 0.5;
+
+          // 2010 Bar
+          const h2010 = (m.v2010 / 100) * plotH;
+          const x2010 = centerX + 6;
+          const y2010 = pad.top + plotH - h2010;
+          ctx.fillStyle = '#581c87';
+          ctx.fillRect(x2010, y2010, barW, h2010);
+
+          // Modern Bar
+          const hMod = (m.vModern / 100) * plotH;
+          const xMod = centerX - barW - 6;
+          const yMod = pad.top + plotH - hMod;
+          const grad = ctx.createLinearGradient(0, yMod, 0, pad.top + plotH);
+          grad.addColorStop(0, '#c084fc');
+          grad.addColorStop(1, '#7c3aed');
+          ctx.fillStyle = grad;
+          ctx.fillRect(xMod, yMod, barW, hMod);
+
+          // Label
+          ctx.fillStyle = '#f3e8ff';
+          ctx.font = 'bold 11px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(m.label, centerX, height - 10);
+        });
+
+        ctx.font = 'bold 11px Cairo, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#c084fc';
+        ctx.fillText('■ خادم حديث / حمل متنامٍ', width - pad.right, 14);
+        ctx.fillStyle = '#a855f7';
+        ctx.fillText('■ خادم عام 2010', pad.left + 120, 14);
+      }
+
+      if (leakageSlider) {
+        leakageSlider.addEventListener('input', drawTransistorChart);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeSparkCanvas();
+        drawTransistorChart();
+        drawServerComparisonChart();
+      });
+
+      window.addEventListener('load', () => {
+        resizeSparkCanvas();
+        renderPollResults();
+        drawTransistorChart();
+        drawServerComparisonChart();
+        animateSparksAndAmbient();
+        scheduleAmbientLightning();
+        setTimeout(triggerLightningStrike, 600);
+      });
+    })();
+  </script>
+</body>
+</html>
