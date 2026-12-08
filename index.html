@@ -1458,5 +1458,295 @@
       });
     })();
   </script>
+  <!-- قسم المساعد الذكي التفاعلي لأبحاث قانون مور وطاقة الخوادم -->
+<section id="smart-research-assistant" style="max-width: 960px; margin: 40px auto; padding: 24px; background: linear-gradient(145deg, #090612, #150b29); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 20px; box-shadow: 0 0 30px rgba(139, 92, 246, 0.25); color: #f5f3ff; font-family: 'Cairo', 'Tajawal', sans-serif;" dir="rtl">
+  <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(168, 85, 247, 0.25); padding-bottom: 14px; margin-bottom: 16px;">
+    <div>
+      <span style="display: inline-block; background: rgba(139, 92, 246, 0.2); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.4); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;">⚡ مساعد الأبحاث الذكي</span>
+      <h2 style="margin: 8px 0 4px; font-size: 22px; font-weight: 800; color: #ffffff;">اسأل عن أبحاث قانون مور وطاقة الخوادم</h2>
+      <p style="margin: 0; font-size: 13px; color: #c4b5fd;">مدرسة محلة الدمنة الثانوية المشتركة — الفصل 2/9 — البرمجة والذكاء الاصطناعي 2026/2027</p>
+    </div>
+  </div>
+
+  <!-- أزرار أسئلة سريعة -->
+  <div id="quick-questions" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+    <button type="button" class="ai-chip-btn" data-q="ما أثر تصغير حجم المعالجات على طاقة الخوادم؟" style="background: rgba(88, 28, 135, 0.35); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); padding: 7px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">تصغير المعالجات والطاقة</button>
+    <button type="button" class="ai-chip-btn" data-q="ما هي تيارات التسرب والحرارة في الأبعاد النانوية؟" style="background: rgba(88, 28, 135, 0.35); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); padding: 7px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">تيارات التسرب والحرارة</button>
+    <button type="button" class="ai-chip-btn" data-q="قارن بين خوادم 2010 والخوادم الحديثة" style="background: rgba(88, 28, 135, 0.35); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); padding: 7px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">خوادم 2010 والحديثة</button>
+    <button type="button" class="ai-chip-btn" data-q="ما دور المعالجات المتخصصة GPU و TPU وحدودها؟" style="background: rgba(88, 28, 135, 0.35); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); padding: 7px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">المعالجات GPU / TPU</button>
+    <button type="button" class="ai-chip-btn" data-q="كيف أثر نمو الخدمات الرقمية والذكاء الاصطناعي على مراكز البيانات؟" style="background: rgba(88, 28, 135, 0.35); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); padding: 7px 12px; border-radius: 12px; font-size: 13px; cursor: pointer;">مراكز البيانات والذكاء الاصطناعي</button>
+  </div>
+
+  <!-- نافذة المحادثة -->
+  <div id="ai-chat-box" style="height: 270px; overflow-y: auto; background: #05030a; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 14px; padding: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;">
+    <div style="background: rgba(126, 34, 206, 0.22); border-right: 3px solid #a855f7; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.7;">
+      أهلاً بك! اكتب سؤالك حول أبحاث الفريق (قانون مور، حدود التصغير، الحرارة، مقارنة 2010 بالخوادم الحديثة، GPU/TPU، أو نمو مراكز البيانات) أو اضغط على أي سؤال بالأعلى.
+    </div>
+  </div>
+
+  <!-- حقل الإدخال وزر الإرسال -->
+  <form id="ai-chat-form" style="display: flex; gap: 10px;">
+    <input id="ai-chat-input" type="text" placeholder="اكتب سؤالك هنا... مثلاً: ما أثر تيارات التسرب؟" required style="flex: 1; background: #0c0717; color: #ffffff; border: 1px solid rgba(168, 85, 247, 0.5); border-radius: 12px; padding: 11px 14px; font-size: 14px; outline: none;" />
+    <button type="submit" style="background: linear-gradient(135deg, #7e22ce, #581c87); color: #ffffff; border: 1px solid #c084fc; border-radius: 12px; padding: 11px 20px; font-size: 14px; font-weight: 700; cursor: pointer;">إرسال ⚡</button>
+  </form>
+</section>
+
+<script>
+(function () {
+  const knowledgeBase = [
+    {
+      keywords: ["تصغير", "قانون مور", "ترانزستور", "طاقة التبديل", "جهد", "كفاءة"],
+      answer: "بحسب أبحاث المشروع، يقلل تصغير حجم الترانزستور سعة التبديل ويدعم خفض جهد التشغيل مما يرفع كفاءة الأداء لكل واط في أحمال محددة، لكن استمرار التصغير في الأبعاد النانوية يواجه قيوداً فيزيائية مثل التسرب والحرارة، كما أن تضاعف الطلب والحوسبة يجعل إجمالي طاقة مراكز البيانات في نمو مستمر."
+    },
+    {
+      keywords: ["تسرب", "حرارة", "تيارات", "تبريد", "نانو", "ساكنة"],
+      answer: "مع ترقيق طبقات العزل وتقصير المسافات في الأبعاد النانوية تزداد تيارات التسرب حتى في وضع السكون، ومع ارتفاع كثافة الترانزستورات تتكون نقاط حرارية تستدعي أنظمة تبريد فعالة وإدارة دقيقة للجهد والتردد وتوزيع الأحمال."
+    },
+    {
+      keywords: ["2010", "الحديثة", "مقارنة", "خوادم", "ذاكرة", "specpower"],
+      answer: "تتميز الخوادم الحديثة مقارنة بخوادم عام 2010 بأداء أعلى بكثير بفضل تعدد الأنوية والمسرعات، وسعات ذاكرة وعرض نطاق أوسع، وكفاءة أداء لكل واط أفضل (مثل معيار SPECpower_ssj2008) مع إدارة أحمال وتبريد أكثر تطوراً."
+    },
+    {
+      keywords: ["gpu", "tpu", "متخصصة", "مسرعات", "بدائل", "معمارية"],
+      answer: "توفر المعالجات المتخصصة مثل GPU وTPU كفاءة عالية في المهام المتوازية وتدريب وتشغيل الذكاء الاصطناعي بعد تباطؤ مكاسب التصغير التقليدية، لكنها محدودة في المهام التسلسلية وتحتاج إلى تحسين برمجي وتبريد يناسب قدرتها الحرارية."
+    },
+    {
+      keywords: ["مراكز البيانات", "سحابية", "ذكاء اصطناعي", "2010-2025", "استطلاع", "رقمي", "اجتماع"],
+      answer: "أدى توسع الحوسبة السحابية والخدمات الرقمية والذكاء الاصطناعي بين 2010 و2025 إلى زيادة مستمرة في أحمال التشغيل وطلب الطاقة في مراكز البيانات، مما يستدعي الموازنة بين القدرة الحاسوبية وكفاءة الطاقة واتخاذ القرار المستند للبيانات."
+    },
+    {
+      keywords: ["طلاب", "مدرسة", "فصل", "قائد", "عبد الرحمن", "مشروع"],
+      answer: "المشروع تابع لمدرسة محلة الدمنة الثانوية المشتركة — إدارة شرق المنصورة التعليمية — محافظة الدقهلية، الفصل 2/9، ضمن مشروع البرمجة والذكاء الاصطناعي للصف الثاني البكالوريا 2026/2027، ويقود الفريق الطالب عبد الرحمن سمير محمد الجلدي."
+    }
+  ];
+
+  const chatBox = document.getElementById("ai-chat-box");
+  const chatForm = document.getElementById("ai-chat-form");
+  const chatInput = document.getElementById("ai-chat-input");
+  const chipButtons = document.querySelectorAll(".ai-chip-btn");
+
+  function appendMessage(text, isUser) {
+    if (!chatBox) return;
+    const msg = document.createElement("div");
+    msg.style.padding = "10px 14px";
+    msg.style.borderRadius = "10px";
+    msg.style.fontSize = "14px";
+    msg.style.lineHeight = "1.7";
+    if (isUser) {
+      msg.style.background = "rgba(88, 28, 135, 0.55)";
+      msg.style.borderLeft = "3px solid #e879f9";
+      msg.style.alignSelf = "flex-start";
+      msg.style.maxWidth = "85%";
+    } else {
+      msg.style.background = "rgba(126, 34, 206, 0.22)";
+      msg.style.borderRight = "3px solid #a855f7";
+    }
+    msg.textContent = text;
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function findAnswer(question) {
+    const q = question.toLowerCase().trim();
+    let bestMatch = null;
+    let maxScore = 0;
+
+    for (const item of knowledgeBase) {
+      let score = 0;
+      for (const kw of item.keywords) {
+        if (q.includes(kw.toLowerCase())) {
+          score += 1;
+        }
+      }
+      if (score > maxScore) {
+        maxScore = score;
+        bestMatch = item.answer;
+      }
+    }
+
+    if (bestMatch) return bestMatch;
+    return "يمكنك السؤال عن: أثر تصغير المعالجات وفق قانون مور، تيارات التسرب والحرارة، مقارنة خوادم 2010 بالخوادم الحديثة، المعالجات المتخصصة GPU/TPU، أو نمو طاقة مراكز البيانات والذكاء الاصطناعي.";
+  }
+
+  function handleAsk(questionText) {
+    const trimmed = questionText.trim();
+    if (!trimmed) return;
+    appendMessage(trimmed, true);
+    const reply = findAnswer(trimmed);
+    setTimeout(() => appendMessage(reply, false), 150);
+  }
+
+  if (chatForm && chatInput) {
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleAsk(chatInput.value);
+      chatInput.value = "";
+    });
+  }
+
+  chipButtons.forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const q = btn.getAttribute("data-q") || btn.textContent || "";
+      handleAsk(q);
+    });
+  });
+})();
+</script>
+<!-- قسم التواصل عبر البريد الإلكتروني (أولوية للهاتف ومتجاوب مع جميع الأجهزة) -->
+<section id="contact-email-section" style="max-width: 960px; margin: 40px auto; padding: 20px; background: linear-gradient(145deg, #07050f, #140926); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 20px; box-shadow: 0 0 28px rgba(139, 92, 246, 0.22); color: #f5f3ff; font-family: 'Cairo', 'Tajawal', sans-serif;" dir="rtl">
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .contact-btn:active {
+      transform: scale(0.99);
+    }
+    .contact-btn-primary {
+      background: linear-gradient(135deg, #7e22ce, #581c87);
+      color: #ffffff;
+    }
+    .contact-btn-secondary {
+      background: rgba(88, 28, 135, 0.28);
+      color: #e9d5ff;
+    }
+    .contact-input, .contact-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #06040c;
+      color: #ffffff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+    .contact-input:focus, .contact-textarea:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.2);
+    }
+    @media (min-width: 768px) {
+      #contact-email-section {
+        padding: 26px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr 1.25fr;
+        align-items: start;
+      }
+      .contact-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .contact-actions .contact-btn {
+        width: auto;
+        flex: 1 1 180px;
+      }
+    }
+  </style>
+
+  <div style="border-bottom: 1px solid rgba(168, 85, 247, 0.25); padding-bottom: 14px; margin-bottom: 18px;">
+    <span style="display: inline-block; background: rgba(139, 92, 246, 0.2); color: #d8b4fe; border: 1px solid rgba(192, 132, 252, 0.4); padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;">⚡ التواصل المباشر بالبريد الإلكتروني</span>
+    <h2 style="margin: 8px 0 6px; font-size: 22px; font-weight: 800; color: #ffffff;">تواصل معنا عبر البريد الإلكتروني</h2>
+    <p style="margin: 0; font-size: 14px; color: #c4b5fd; word-break: break-word;">البريد الإلكتروني: <strong style="color: #ffffff;">abdelrhmansamirmohammed@gmail.com</strong></p>
+  </div>
+
+  <div class="contact-grid">
+    <!-- بطاقة الوصول السريع للهاتف والأجهزة المختلفة -->
+    <div style="background: rgba(18, 9, 36, 0.85); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 16px; padding: 16px;">
+      <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: #e9d5ff;">
+        متاح للتواصل من الهاتف المحمول أو اللابتوب أو الكمبيوتر مباشرة عبر تطبيق البريد الافتراضي أو نسخ البريد بنقرة واحدة.
+      </p>
+      <div class="contact-actions">
+        <a id="direct-mailto-link" href="mailto:abdelrhmansamirmohammed@gmail.com" class="contact-btn contact-btn-primary">فتح تطبيق البريد ✉️</a>
+        <button type="button" id="copy-email-btn" class="contact-btn contact-btn-secondary">نسخ البريد 📋</button>
+      </div>
+      <p id="copy-email-status" style="margin: 10px 0 0; font-size: 13px; color: #d8b4fe; min-height: 20px;"></p>
+    </div>
+
+    <!-- نموذج إرسال رسالة يفتح تطبيق البريد مع الموضوع والنص جاهزين -->
+    <form id="mobile-first-email-form" style="background: rgba(18, 9, 36, 0.85); border: 1px solid rgba(168, 85, 247, 0.3); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div>
+        <label for="sender-name-input" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #f3e8ff;">الاسم</label>
+        <input id="sender-name-input" type="text" class="contact-input" placeholder="اكتب اسمك هنا" required />
+      </div>
+      <div>
+        <label for="email-subject-input" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #f3e8ff;">الموضوع</label>
+        <input id="email-subject-input" type="text" class="contact-input" placeholder="موضوع الرسالة أو الاستفسار" required />
+      </div>
+      <div>
+        <label for="email-body-input" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; color: #f3e8ff;">نص الرسالة</label>
+        <textarea id="email-body-input" rows="4" class="contact-textarea" placeholder="اكتب رسالتك هنا..." required></textarea>
+      </div>
+      <button type="submit" class="contact-btn contact-btn-primary">إرسال عبر البريد الإلكتروني ⚡</button>
+    </form>
+  </div>
+</section>
+
+<script>
+(function () {
+  const targetEmail = "abdelrhmansamirmohammed@gmail.com";
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyStatus = document.getElementById("copy-email-status");
+  const emailForm = document.getElementById("mobile-first-email-form");
+
+  if (copyBtn && copyStatus) {
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(targetEmail).then(function () {
+          copyStatus.textContent = "تم نسخ البريد الإلكتروني: " + targetEmail;
+        }).catch(function () {
+          copyStatus.textContent = "البريد الإلكتروني: " + targetEmail;
+        });
+      } else {
+        copyStatus.textContent = "البريد الإلكتروني: " + targetEmail;
+      }
+    });
+  }
+
+  if (emailForm) {
+    emailForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("sender-name-input").value.trim();
+      const subjectVal = document.getElementById("email-subject-input").value.trim();
+      const bodyVal = document.getElementById("email-body-input").value.trim();
+
+      const combinedBody = "المرسل: " + nameVal + "\n\n" + bodyVal;
+      const mailtoUrl =
+        "mailto:" +
+        encodeURIComponent(targetEmail) +
+        "?subject=" +
+        encodeURIComponent(subjectVal) +
+        "&body=" +
+        encodeURIComponent(combinedBody);
+
+      window.location.href = mailtoUrl;
+    });
+  }
+})();
+</script>
 </body>
 </html>
